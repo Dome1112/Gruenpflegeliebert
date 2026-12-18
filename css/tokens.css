@@ -1,0 +1,152 @@
+/* =========================================================================
+   UI-Kit · Design-Tokens · v0.2 „Studio“
+   Leitidee: clean, elegant, hell. Wie ein Produkt-Rendering im Fotostudio –
+   weiches Licht, echte Schatten, viel Luft, eine präzise Akzentfarbe.
+   Themes: studio (Default) · swiss · store · noir
+   Marken-Profile (z. B. tk.connect) liegen getrennt in /brands und werden
+   NUR für die jeweilige Firma geladen.
+   ========================================================================= */
+
+/* --- Schriften (lokal, OFL, Variable Fonts) ------------------------------ */
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* Familien: Serif für Display, Grotesk für alles andere, Mono für Labels */
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-text: "Geist", "Segoe UI Variable Text", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Cascadia Mono", Consolas, monospace;
+
+  /* Genau 5 Textstile */
+  --t-display: clamp(3.25rem, 1.2rem + 8.4vw, 10.5rem);
+  --t-title:   clamp(1.875rem, 1.3rem + 2.1vw, 3.5rem);
+  --t-body:    clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --t-label:   0.75rem;
+  --t-caption: 0.875rem;
+
+  --w-display: 300;      /* leicht = elegant */
+  --w-title: 380;
+  --w-body: 400;
+  --w-strong: 550;
+  --lh-display: 0.92;
+  --lh-title: 1.06;
+  --lh-body: 1.6;
+  --tracking-display: -0.035em;
+  --tracking-title: -0.02em;
+  --tracking-body: -0.005em;
+  --tracking-label: 0.08em;
+  --case-label: uppercase;
+
+  /* Abstände – 4er-Skala */
+  --space-1: 0.25rem;  --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem;   --space-6: 2rem;    --space-7: 3rem;    --space-8: 4.5rem;
+  --space-9: 7rem;     --space-10: 10rem;
+  --section-y: clamp(5rem, 3rem + 8vw, 10rem);
+
+  /* Raster */
+  --grid-cols: 12;
+  --grid-gap: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
+  --page-margin: clamp(1.25rem, 0.5rem + 3.5vw, 4.5rem);
+  --content-max: 84rem;
+  --measure: 64ch;
+
+  /* Radien */
+  --r-1: 6px; --r-2: 10px; --r-3: 16px; --r-4: 24px; --r-5: 36px; --r-pill: 999px;
+  --r-ui: var(--r-pill);      /* Buttons */
+  --r-field: var(--r-2);      /* Eingabefelder */
+  --r-surface: var(--r-4);    /* Flächen, Bühnen */
+
+  --bw: 1px;
+  --hit: 44px;
+
+  /* Licht & Schatten – „Studio“: weich, mehrlagig, nie farbig */
+  --shadow-1: 0 1px 1px rgb(16 20 24 / 0.04), 0 2px 6px rgb(16 20 24 / 0.04);
+  --shadow-2: 0 1px 2px rgb(16 20 24 / 0.05), 0 8px 24px -6px rgb(16 20 24 / 0.08), 0 24px 48px -24px rgb(16 20 24 / 0.10);
+  --shadow-3: 0 2px 4px rgb(16 20 24 / 0.04), 0 20px 50px -12px rgb(16 20 24 / 0.14), 0 60px 120px -40px rgb(16 20 24 / 0.18);
+  --inner-light: inset 0 1px 0 rgb(255 255 255 / 0.9);
+
+  /* Bewegung */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 140ms; --dur-2: 260ms; --dur-3: 520ms; --dur-hero: 1400ms;
+
+  --z-header: 50; --z-dock: 60; --z-consent: 100;
+}
+
+/* =========================================================================
+   THEMES
+   ========================================================================= */
+
+/* --- studio (Default): hell, kühl-neutral, ein Kobalt-Akzent ------------- */
+:root, [data-theme="studio"] {
+  color-scheme: light;
+  --c-bg: #F4F5F5;          /* Studiohintergrund, kühles Hellgrau (kein Creme) */
+  --c-bg-2: #ECEDEE;        /* Hohlkehle unten */
+  --c-surface: #FFFFFF;
+  --c-text: #121417;        /* 17.4:1 auf bg */
+  --c-muted: #5B6067;       /*  6.0:1 auf bg */
+  --c-line: rgb(18 20 23 / 0.10);
+  --c-line-strong: rgb(18 20 23 / 0.22);
+  --c-accent: #2B4BF2;      /*  6.0:1 auf weiß – Text ok */
+  --c-on-accent: #FFFFFF;
+  --c-focus: #2B4BF2;
+  --c-danger: #B4232A;
+  --c-success: #1C7A4B;
+  --stage: radial-gradient(120% 80% at 50% 0%, #FFFFFF 0%, #F4F5F5 55%, #E6E8EA 100%);
+}
+
+/* --- swiss: weiß, streng, Schwarz + Rot ---------------------------------- */
+[data-theme="swiss"] {
+  color-scheme: light;
+  --c-bg: #FFFFFF; --c-bg-2: #F2F2F2; --c-surface: #FFFFFF;
+  --c-text: #0F0F0F; --c-muted: #5E5E5E;
+  --c-line: rgb(0 0 0 / 0.12); --c-line-strong: rgb(0 0 0 / 0.3);
+  --c-accent: #D7141A; --c-on-accent: #FFFFFF; --c-focus: #0F0F0F;
+  --font-display: var(--font-text);
+  --w-display: 500; --w-title: 500;
+  --tracking-display: -0.055em;
+  --r-ui: 0; --r-field: 0; --r-surface: 0;
+  --shadow-1: none; --shadow-2: none; --shadow-3: none;
+  --stage: #FFFFFF;
+}
+
+/* --- store: Concept Store, sehr hell, Neon nur als Fläche ---------------- */
+[data-theme="store"] {
+  color-scheme: light;
+  --c-bg: #F2F2F2; --c-bg-2: #E9E9E9; --c-surface: #FFFFFF;
+  --c-text: #0B0B0B; --c-muted: #5A5A5A;
+  --c-line: rgb(0 0 0 / 0.10); --c-line-strong: rgb(0 0 0 / 0.25);
+  --c-accent: #3CFF1A;      /* NIE als Textfarbe */
+  --c-on-accent: #0B0B0B; --c-focus: #0B0B0B;
+  --font-display: var(--font-text);
+  --w-display: 600; --w-title: 550;
+  --tracking-display: -0.06em;
+  --stage: radial-gradient(100% 70% at 50% 10%, #FFFFFF 0%, #F2F2F2 60%, #E4E4E4 100%);
+}
+
+/* --- noir: optional dunkel, für Abend-/Luxusmarken ----------------------- */
+[data-theme="noir"] {
+  color-scheme: dark;
+  --c-bg: #0C0D0E; --c-bg-2: #070808; --c-surface: #151618;
+  --c-text: #EDEDEA; --c-muted: #9A9C9F;
+  --c-line: rgb(255 255 255 / 0.10); --c-line-strong: rgb(255 255 255 / 0.24);
+  --c-accent: #C9B48A; --c-on-accent: #0C0D0E; --c-focus: #EDEDEA;
+  --c-danger: #FF8A80; --c-success: #7FD6A4;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4); --shadow-2: 0 12px 40px -10px rgb(0 0 0 / 0.6);
+  --shadow-3: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+  --inner-light: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --stage: radial-gradient(110% 80% at 50% 0%, #26282B 0%, #0C0D0E 60%, #070808 100%);
+}

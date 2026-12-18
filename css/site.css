@@ -1,0 +1,230 @@
+/* =========================================================================
+   Grünpflege Liebert · Seiten-Stil auf Basis des Studio-UI-Kits (v0.6)
+   Ästhetik in einem Satz: Studio-Bühne, hell und kühl, eine Gartenszene als
+   einziger Hauptdarsteller, Newsreader groß, Blattgrün als einziger Akzent.
+   ========================================================================= */
+
+/* --- Marken-Tokens (überschreiben nur, was die Marke braucht) ------------- */
+:root, [data-theme="studio"] {
+  --c-accent: #3E6B50;      /* tiefes Salbei: 6,2:1 mit Weiß, trägt Buttons auf Pastell */
+  --c-text: #1B211C;        /* warmes Grün-Schwarz statt kühlem Grau, ~15:1 auf bg */
+  --c-muted: #556052;       /* Grün-Grau, 5,9:1 auf bg, 5,4:1 auf Salbei-Band */
+  --c-line: rgb(40 64 42 / 0.12);
+  --c-line-strong: rgb(40 64 42 / 0.28);
+  --c-on-accent: #FFFFFF;
+  --c-focus: #3E6B50;
+  /* Pastell-Hintergrund: warmes Beige mit Salbei. Text bleibt fast schwarz (AA) */
+  --c-bg: #F5F3EA;
+  --c-bg-2: #ECEFE3;
+  --c-pastel-mint: #E7EFDD;
+  --c-pastel-sand: #EEEFE3;   /* Beige mit Grünstich, kein Sand-Orange */
+  --c-pastel-sage: #E3EBD8;
+  --stage: radial-gradient(90% 70% at 72% 0%, #EEF1E2 0%, rgb(238 241 226 / 0) 60%), radial-gradient(120% 90% at 20% 10%, #EDF3E4 0%, #F5F3EA 60%, #F1EFE4 100%);
+  --scene-max: 78rem;       /* Breite der Hero-Bühne */
+  --scene-ratio: 1100 / 265;
+  --scene-ratio-mobile: 1.55;
+  --scene-ratio-tablet: 2.3;  /* Tablet: mehr Garten im Bild, Hecken und Bäume angeschnitten statt weg */
+  --t-hero: clamp(3.25rem, 0.6rem + 9.4vw, 10rem);
+  --gallery-col: 22rem;    /* ergibt drei Spalten auf Desktop */
+}
+
+/* --- Marke im Header: kleine Kugel statt Logo --------------------------- */
+.brand__mark--leaf { background: radial-gradient(circle at 36% 30%, #A6CC77 0 10%, #5F9B41 45%, #244A22 100%); }
+
+/* --- Hero ---------------------------------------------------------------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--stage); padding-top: var(--space-5); }
+.scene { position: relative; z-index: 1; margin: 0 auto; max-width: var(--scene-max); aspect-ratio: var(--scene-ratio); }
+.scene__svg { width: 100%; height: 100%; }
+.scene__toggle {
+  position: absolute; right: 0; bottom: var(--space-2);
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--hit); padding: 0 var(--space-4);
+  border: var(--bw) solid var(--c-line); border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--c-surface) 94%, transparent);
+  /* kein backdrop-filter: der Knopf liegt auf der laufenden Animation, das würde jedes Bild neu weichzeichnen */
+  font-size: var(--t-caption); color: #3D4540; /* 8,9:1 auf der hellen Pille, auch über Grün lesbar */
+  transition: color var(--dur-1), border-color var(--dur-1);
+}
+.scene__toggle:hover { color: var(--c-text); border-color: var(--c-line-strong); }
+.scene__icon { width: 10px; height: 10px; background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65%); }
+.scene__toggle[data-state="paused"] .scene__icon { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.scene__toggle span[data-garden-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 52rem) { .scene__toggle span[data-garden-label] { position: static; width: auto; height: auto; overflow: visible; clip: auto; } }
+
+.hero__place { position: relative; z-index: 2; margin: var(--space-4) auto 0; text-align: center; color: var(--c-muted); }
+.hero__title {
+  position: relative; z-index: 0;
+  margin: var(--space-3) auto 0; max-width: 14ch;
+  text-align: center; font-family: var(--font-display); font-weight: var(--w-display);
+  font-size: var(--t-hero); line-height: 0.88; letter-spacing: -0.045em; font-optical-sizing: auto;
+}
+.hero .hero-studio__foot { padding-block: var(--space-8) var(--space-8); }
+
+@media (max-width: 51.99rem) {
+  /* Mobil neu komponiert: Bühne randlos und näher dran, Busch und Gärtner bleiben im Bild */
+  .scene { aspect-ratio: var(--scene-ratio-mobile); margin-inline: calc(-1 * var(--page-margin)); max-width: none; }
+  .scene__toggle { right: var(--page-margin); }
+  .hero .hero-studio__foot { padding-block: var(--space-7); }
+}
+
+/* --- Abschnitte ------------------------------------------------------------ */
+.section--tight { padding-top: 0; }
+.rows--services > li { padding-block: var(--space-6); }
+@media (min-width: 52rem) {
+  .rows--services > li { grid-template-columns: 5fr 7fr; }
+  .rows--services > li > :last-child { text-align: start; }
+}
+.rows--services p { color: var(--c-muted); }
+
+/* Vorher/nachher: drei gleich große Quadrate */
+.vn { align-items: end; }
+.shot { display: grid; gap: var(--space-3); }
+.shot img, .gallery img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-3); background: var(--c-bg-2); box-shadow: var(--shadow-1); }
+
+/* Arbeiten: gleichmäßiges Raster aus echten Fotos, alle quadratisch */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--gallery-col)), 1fr)); gap: var(--space-7) var(--grid-gap); }
+.gallery figure { display: grid; align-content: start; gap: var(--space-2); }
+
+/* Über uns */
+.about { border-top: var(--bw) solid var(--c-line); }
+.facts { display: grid; gap: var(--space-5); margin-top: var(--space-7); }
+.facts dt { color: var(--c-muted); margin-bottom: var(--space-1); }
+.facts dd { margin: 0; }
+.about__text { --stack: var(--space-5); }
+.about__claim {
+  grid-column: 1 / -1; max-width: 22ch; margin-top: var(--space-9);
+  font-family: var(--font-display); font-weight: var(--w-display);
+  font-size: var(--t-title); line-height: var(--lh-title); letter-spacing: var(--tracking-title);
+}
+
+/* Kontakt */
+.contact { background: var(--stage); }
+.contact__card { font-style: normal; margin-top: var(--space-6); line-height: 1.7; }
+.contact__lines { display: grid; gap: var(--space-2); margin-top: var(--space-5); }
+.contact__big { font-family: var(--font-display); font-weight: var(--w-title); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); letter-spacing: var(--tracking-title); line-height: 1.15; text-decoration: none; overflow-wrap: anywhere; }
+.contact__big:hover { color: var(--c-accent); }
+.form { display: grid; gap: var(--space-5); align-content: start; }
+.form__grid { display: grid; gap: var(--space-5); }
+@media (min-width: 40rem) { .form__grid { grid-template-columns: 1fr 1fr; } .form__wide { grid-column: 1 / -1; } }
+.form .btn { justify-self: start; }
+.form__note { max-width: 52ch; }
+@media (max-width: 51.99rem) { .contact .form { margin-top: var(--space-7); } }
+
+/* Footer */
+.footer__grid { display: grid; gap: var(--space-6); }
+@media (min-width: 52rem) { .footer__grid { grid-template-columns: 7fr 5fr; } }
+.footer__lead { margin-top: var(--space-3); }
+.site-footer address { font-style: normal; line-height: 1.8; }
+.site-footer__bottom { margin-top: var(--space-8); }
+
+/* --- Logo-Zeichen im Header (gleiche Datei wie das Favicon) -------------- */
+.brand__logo { width: 28px; height: 28px; flex: none; }
+
+
+/* --- Pastell-Bänder: Abschnitte wechseln leise die Farbe ---------------- */
+#arbeiten { background: linear-gradient(180deg, var(--c-bg) 0%, var(--c-pastel-mint) 18%, var(--c-pastel-mint) 82%, var(--c-bg) 100%); }
+#ueber-uns { background: linear-gradient(180deg, var(--c-bg) 0%, var(--c-pastel-sand) 22%, var(--c-pastel-sand) 78%, var(--c-bg) 100%); }
+#kontakt { background: linear-gradient(180deg, var(--c-bg) 0%, var(--c-pastel-sage) 25%, var(--c-pastel-sage) 100%); }
+.shot img, .gallery img { box-shadow: 0 1px 2px rgb(62 107 80 / 0.06), 0 14px 32px -16px rgb(62 107 80 / 0.28); }
+.site-footer { background: var(--c-pastel-sage); }
+
+/* --- Bewegter Hintergrund im Hero (nach dem Vorbild treibender Nebelfilme, hier in Pastell) ---
+   Vier große, stark weichgezeichnete Lichtschleier wandern langsam; Pollen steigen sacht auf.
+   Nur transform/opacity (GPU), 30–60 s Perioden. Läuft auf Kundenwunsch auch bei
+   „Bewegung reduzieren“, stoppt aber mit dem Pause-Knopf der Szene (WCAG 2.2.2). */
+:root { --dot: 6px; }
+.mist { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+/* Weichheit kommt aus mehrstufigen Verläufen statt aus filter: blur(); ein animierter Weichzeichner kostet in Chrome jedes Bild GPU-Zeit */
+.mist__veil { position: absolute; border-radius: 50%; opacity: 0.85; will-change: transform; }
+.mist__veil--a { width: 46vw; height: 30vw; left: -8vw; top: -6vw; background: radial-gradient(closest-side, rgb(220 235 205 / 1) 0%, rgb(220 235 205 / 0.82) 22%, rgb(220 235 205 / 0.5) 45%, rgb(220 235 205 / 0.22) 68%, rgb(220 235 205 / 0.06) 86%, rgb(220 235 205 / 0) 100%); animation: veil-a 46s var(--ease-in-out) infinite alternate; }
+.mist__veil--b { width: 40vw; height: 26vw; right: -6vw; top: -2vw; background: radial-gradient(closest-side, rgb(233 238 220 / 1) 0%, rgb(233 238 220 / 0.82) 22%, rgb(233 238 220 / 0.5) 45%, rgb(233 238 220 / 0.22) 68%, rgb(233 238 220 / 0.06) 86%, rgb(233 238 220 / 0) 100%); animation: veil-b 58s var(--ease-in-out) infinite alternate; }
+.mist__veil--c { width: 52vw; height: 22vw; left: 22vw; top: 18vw; background: radial-gradient(closest-side, rgb(255 255 255 / 1) 0%, rgb(255 255 255 / 0.82) 22%, rgb(255 255 255 / 0.5) 45%, rgb(255 255 255 / 0.22) 68%, rgb(255 255 255 / 0.06) 86%, rgb(255 255 255 / 0) 100%); opacity: 0.7; animation: veil-c 38s var(--ease-in-out) infinite alternate; }
+.mist__veil--d { width: 34vw; height: 24vw; left: 8vw; top: 26vw; background: radial-gradient(closest-side, rgb(228 238 217 / 1) 0%, rgb(228 238 217 / 0.82) 22%, rgb(228 238 217 / 0.5) 45%, rgb(228 238 217 / 0.22) 68%, rgb(228 238 217 / 0.06) 86%, rgb(228 238 217 / 0) 100%); animation: veil-a 64s var(--ease-in-out) infinite alternate-reverse; }
+@keyframes veil-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(14vw, 4vw, 0) scale(1.18); } }
+@keyframes veil-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-16vw, 6vw, 0) scale(0.92); } }
+@keyframes veil-c { from { transform: translate3d(-6vw, 0, 0) scale(0.95); } to { transform: translate3d(8vw, -3vw, 0) scale(1.12); } }
+.mist__dot { position: absolute; bottom: -2rem; width: var(--dot); height: var(--dot); border-radius: 50%; background: #FBFDF5; box-shadow: 0 0 10px 2px rgb(242 248 230 / 0.8); opacity: 0; animation: pollen 22s linear infinite; }
+.mist__dot:nth-child(5)  { left: 6%;  animation-delay: -2s;  animation-duration: 24s; }
+.mist__dot:nth-child(6)  { left: 14%; animation-delay: -15s; animation-duration: 28s; --dot: 4px; }
+.mist__dot:nth-child(7)  { left: 23%; animation-delay: -8s;  animation-duration: 21s; }
+.mist__dot:nth-child(8)  { left: 31%; animation-delay: -19s; animation-duration: 30s; --dot: 5px; }
+.mist__dot:nth-child(9)  { left: 42%; animation-delay: -4s;  animation-duration: 26s; --dot: 4px; }
+.mist__dot:nth-child(10) { left: 50%; animation-delay: -12s; animation-duration: 23s; }
+.mist__dot:nth-child(11) { left: 58%; animation-delay: -21s; animation-duration: 29s; --dot: 5px; }
+.mist__dot:nth-child(12) { left: 66%; animation-delay: -6s;  animation-duration: 25s; --dot: 4px; }
+.mist__dot:nth-child(13) { left: 74%; animation-delay: -17s; animation-duration: 22s; }
+.mist__dot:nth-child(14) { left: 82%; animation-delay: -10s; animation-duration: 27s; --dot: 5px; }
+.mist__dot:nth-child(15) { left: 89%; animation-delay: -1s;  animation-duration: 31s; --dot: 4px; }
+.mist__dot:nth-child(16) { left: 95%; animation-delay: -13s; animation-duration: 24s; }
+@keyframes pollen {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  12%  { opacity: 0.9; }
+  50%  { transform: translate3d(2.5rem, -24rem, 0); }
+  88%  { opacity: 0.7; }
+  100% { transform: translate3d(-1.5rem, -48rem, 0); opacity: 0; }
+}
+.hero[data-motion="paused"] .mist__veil, .hero[data-motion="paused"] .mist__dot { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .mist__veil--a, .mist__veil--d { animation-duration: 52s !important; animation-iteration-count: infinite !important; }
+  .mist__veil--b { animation-duration: 58s !important; animation-iteration-count: infinite !important; }
+  .mist__veil--c { animation-duration: 38s !important; animation-iteration-count: infinite !important; }
+  .mist__dot { animation-duration: 26s !important; animation-iteration-count: infinite !important; }
+}
+.hero > .container { position: relative; z-index: 1; }
+@media (max-width: 40rem) { .gallery { grid-template-columns: repeat(2, 1fr); gap: var(--space-5) var(--space-3); } }
+
+
+/* --- Danke-Seite: zentriert, kleine Buchskugel als freundlicher Abschluss --- */
+.thanks__inner { justify-items: center; text-align: center; }
+.thanks__inner .lead { max-width: 38ch; }
+.thanks__art { width: clamp(7rem, 18vw, 10rem); height: auto; }
+a[href^="tel:"] { white-space: nowrap; } /* Telefonnummer nie umbrechen */
+
+/* --- Mobiles Menü: Anruf als wichtigster Kontaktweg direkt im Menü --------- */
+.nav__call { display: none; }
+@media (max-width: 63.99rem) {
+  .nav[data-open="true"] .nav__call { display: block; margin-top: var(--space-3); }
+  .nav[data-open="true"] .nav__list .nav__call a { justify-content: center; width: 100%; font-size: 1rem; color: var(--c-on-accent); background: var(--c-accent); }
+}
+
+/* --- Mobile Kontaktleiste (Checkliste: mobile CTA bleibt erreichbar) -------- */
+.call-dock { display: none; }
+@media (max-width: 63.99rem) {
+  .call-dock {
+    display: flex; background: rgb(255 255 255 / 0.82);
+    transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+  }
+  .call-dock[data-visible="false"] { opacity: 0; pointer-events: none; transform: translate(-50%, 1rem); visibility: hidden; }
+  .call-dock a { min-height: 44px; white-space: nowrap; color: var(--c-text); font-weight: 500; }
+  .call-dock .call-dock__call { color: var(--c-on-accent); background: var(--c-accent); }
+}
+@media (prefers-reduced-motion: reduce) { .call-dock { transition: none; } }
+
+/* --- Tablet (40–52 rem): Bühne breiter komponiert als am Handy --------------- */
+@media (min-width: 40rem) and (max-width: 51.99rem) {
+  .scene { aspect-ratio: var(--scene-ratio-tablet); }
+}
+
+/* --- Hero-Szene in zwei Ebenen: ruhende Szene + bewegte Ebene (js/garden-scene.js) --- */
+.scene__fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.scene__model { display: none; }
+
+/* Leistung: Der Header liegt über der laufenden Hero-Animation. Ein backdrop-filter würde dort
+   jedes Bild neu weichzeichnen, deshalb hier eine fast deckende Fläche statt Glas. */
+.site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--c-bg) 94%, transparent); }
+
+/* --- Logo „Drei Formen“: Kugel, Kegel, Hecke + Serifen-Schriftzug --- */
+.brand { gap: 0.6rem; }
+.brand__logo { width: 48px; height: 21px; }
+.brand__name { font-family: var(--font-display); font-weight: 400; font-size: 1.3125rem; letter-spacing: -0.015em; line-height: 1; }
+.brand__name span { color: var(--c-accent); }
+
+/* --- Wolken: eigene Ebenen, per CSS animiert (läuft im Compositor, kein JavaScript pro Bild) --- */
+.scene__cloud { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene__cloud--a { animation: cloud-a 7.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+  .scene__cloud--b { animation: cloud-b 7.2s cubic-bezier(0.37, 0, 0.63, 1) -2.2s infinite alternate; }
+}
+.hero[data-motion="paused"] .scene__cloud { animation-play-state: paused; }
+@keyframes cloud-a { from { transform: translate3d(-2%, 0, 0); } to { transform: translate3d(2%, 0, 0); } }
+@keyframes cloud-b { from { transform: translate3d(1.5%, 0, 0); } to { transform: translate3d(-1.5%, 0, 0); } }

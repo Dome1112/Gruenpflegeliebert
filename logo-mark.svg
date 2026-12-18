@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 68">
+  <!-- Wortmarken-Zeichen der Grünpflege Liebert: Kugel, Kegel und Hecke auf einer Bodenlinie -->
+  <line x1="2" y1="65" x2="154" y2="65" stroke="#A9C49B" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="28" cy="39" r="22" fill="#A6CD9C"/>
+  <path d="M62 58 L78 7 L94 58 Z" fill="#79A878" stroke="#79A878" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="106" y="29" width="46" height="32" rx="9" fill="#C3DDB4"/>
+</svg>

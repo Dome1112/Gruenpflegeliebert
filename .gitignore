@@ -1,0 +1,6 @@
+# Originalfotos (groß, nicht für die Website) und Entwürfe bleiben lokal
+img/orig/
+_entwurf/
+.claude/
+*.psd
+Thumbs.db
